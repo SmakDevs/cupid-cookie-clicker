@@ -1,22 +1,88 @@
+-- Message Effects
+local messageY = 250
+local messageAlpha = 0
+-- Click and Upgrades
 local click = 0
+-- Autoclicker
+local autoclicker = 0
+local autoclickercost = 50
+local autoclickerpower = 1
+local autoclickertimer = 0
+-- Powerclicker
+local power = 0
+local powercost = 300
+local powercooldown = 0
+local powertimer = 0
+local poweractive = false
 
-function love.load()
+function love.load() --------------------------------------------------
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
+  smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 12)
+
 end
 
-function love.draw()
+function love.draw() -------------------------------------------------
+  -- PowerClicker
+  love.graphics.setColor(0, 0.5, 1)
+  love.graphics.rectangle("fill", 600, 350, 150, 70)
+  love.graphics.setFont(smallfont1)
+  love.graphics.setColor(0, 0, 0)
+  love.graphics.print("Booster", 605, 355)
+  love.graphics.print("Cost: " .. powercost, 605, 385)
+  -- AutoClicker
+  love.graphics.setFont(smallfont1)
+  love.graphics.setColor(0, 1, 0)
+  love.graphics.rectangle("fill", 600, 250, 150, 70)
+  love.graphics.setColor(0, 0, 0)
+  love.graphics.print("AutoClicker", 605, 255)
+  love.graphics.print("Cost: " .. autoclickercost, 605, 285)
+  -- Clicks Score
   love.graphics.setColor(1, 1, 1)
   love.graphics.setFont(smallfont)
   love.graphics.print("Clicks:" .. click, 300, 100)
+  -- Cookie
   love.graphics.setColor(1, 0, 0)
   love.graphics.circle("fill", 400, 300, 100)
 end
 
-function love.mousepressed(x, y, button)
-  if x >= 300 and x <= 500 and y >= 200 and y <= 400 and button == 1 then
+function love.mousepressed(x, y, button) --------------------------
+  -- Power Clicker
+  if x >= 600 and x <= 750 and y >= 350 and y <= 420 and button == 1 then
+    if click >= powercost and power == 0 then
+      click = click - powercost
+      power = 1
+    end
+  end
+  -- Autoclicker
+  if x >= 600 and x <= 750 and y >= 250 and y <= 320 and button == 1 then
+    if click >= autoclickercost then
+      click = click - autoclickercost
+      autoclicker = autoclicker + 1
+      autoclickercost = math.floor(autoclickercost * 2)
+    end
+  end
+  -- Clicking System
+  local distance = math.sqrt((x - 400)^2 + (y - 300)^2)
+  if distance <= 100 and button == 1 then
     click = click + 1
-    print("Button Pressed")
+  end
+end
+
+function love.update(dt) -----------------------------------------
+  -- Powr Clicker
+  if power == 1 then
+    powertimer = powertimer + dt
+    if powertimer >= 8 then
+      click = click + 30
+      powertimer = 0
+    end
+  end
+  -- Auto Clicker
+  autoclickertimer = autoclickertimer + dt
+  if autoclickertimer >= 1 then
+    click = click + autoclicker
+    autoclickertimer = 0
   end
 end
 
