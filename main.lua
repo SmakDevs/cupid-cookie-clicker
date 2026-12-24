@@ -12,7 +12,7 @@ local autoclickerpower = 1
 local autoclickertimer = 0
 -- Powerclicker
 local power = 0
-local powercost = 300
+local powercost = 10
 local powercooldown = 0
 local powertimer = 0
 local poweractive = false
@@ -32,6 +32,13 @@ function love.draw() -------------------------------------------------
   love.graphics.setColor(0, 0, 0)
   love.graphics.print("Booster", 605, 355)
   love.graphics.print("Cost: " .. powercost, 605, 385)
+  -- PowerClicker Cooldown effect
+  if power == 1 and powertimer > 0 then
+    love.graphics.setColor(0, 0, 0, 0.65)
+    love.graphics.rectangle("fill", 600, 350, 150, 70)
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.printf(math.ceil(powertimer), 600, 375, 150, "center")
+  end
   -- AutoClicker
   love.graphics.setFont(smallfont1)
   love.graphics.setColor(0, 1, 0)
@@ -60,6 +67,9 @@ function love.mousepressed(x, y, button) --------------------------
     if click >= powercost and power == 0 then
       click = click - powercost
       power = 1
+    elseif power == 1 and powertimer <= 0 then
+      click = click + 30
+      powertimer = 10
     end
   end
   -- Autoclicker
@@ -83,12 +93,8 @@ end
 
 function love.update(dt) -----------------------------------------
   -- Powr Clicker
-  if power == 1 then
-    powertimer = powertimer + dt
-    if powertimer >= 8 then
-      click = click + 30
-      powertimer = 0
-    end
+  if powertimer > 0 then
+    powertimer = math.max(0, powertimer - dt)
   end
   -- Auto Clicker
   autoclickertimer = autoclickertimer + dt
@@ -106,4 +112,3 @@ function love.update(dt) -----------------------------------------
     end
   end
 end
-
