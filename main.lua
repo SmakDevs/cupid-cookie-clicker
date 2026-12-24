@@ -1,3 +1,10 @@
+-- Helper Upgrade
+local helperX = 397
+local helperY = 300
+local helperspeed = 150
+local helperdirection = -1
+local helperstartX = 400
+local helperdistance = 30
 -- Message Effects
 local messageY = 250
 local messageAlpha = 0
@@ -31,7 +38,11 @@ function love.draw() -------------------------------------------------
   love.graphics.setFont(smallfont1)
   love.graphics.setColor(0, 0, 0)
   love.graphics.print("Booster", 605, 355)
-  love.graphics.print("Cost: " .. powercost, 605, 385)
+  if power == 1 then
+    love.graphics.print("Equipped", 605, 385)
+  else
+    love.graphics.print("Cost: " .. powercost, 605, 385)
+  end
   -- PowerClicker Cooldown effect
   if power == 1 and powertimer > 0 then
     love.graphics.setColor(0, 0, 0, 0.65)
@@ -59,6 +70,9 @@ function love.draw() -------------------------------------------------
     love.graphics.setFont(smallfont)
     love.graphics.print("+1", 390, messageY)
   end
+  -- Helper
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.rectangle("fill", helperX, helperY, 25, 25)
 end
 
 function love.mousepressed(x, y, button) --------------------------
@@ -92,6 +106,13 @@ function love.mousepressed(x, y, button) --------------------------
 end
 
 function love.update(dt) -----------------------------------------
+  -- Helper Move
+  helperX = helperY + helperspeed * helperdirection * dt
+  if helperX <= helperstartX - helperdistance then
+    helperdirection = 1
+  elseif helperX >= helperstartX then
+    helperdirection = -1
+  end
   -- Powr Clicker
   if powertimer > 0 then
     powertimer = math.max(0, powertimer - dt)
