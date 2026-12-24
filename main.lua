@@ -7,7 +7,7 @@ local showmsg = false
 local click = 0
 -- Autoclicker
 local autoclicker = 0
-local autoclickercost = 50
+local autoclickercost = 10
 local autoclickerpower = 1
 local autoclickertimer = 0
 -- Powerclicker
@@ -46,6 +46,12 @@ function love.draw() -------------------------------------------------
   -- Cookie
   love.graphics.setColor(1, 0, 0)
   love.graphics.circle("fill", 400, 300, 100)
+ -- Click Msg
+  if showmsg then
+    love.graphics.setColor(1, 1, 1, messageAlpha)
+    love.graphics.setFont(smallfont)
+    love.graphics.print("+1", 390, messageY)
+  end
 end
 
 function love.mousepressed(x, y, button) --------------------------
