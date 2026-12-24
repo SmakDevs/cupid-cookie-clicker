@@ -1,6 +1,8 @@
 -- Message Effects
 local messageY = 250
 local messageAlpha = 0
+local messagetimer = 0
+local showmsg = false
 -- Click and Upgrades
 local click = 0
 -- Autoclicker
@@ -66,6 +68,10 @@ function love.mousepressed(x, y, button) --------------------------
   local distance = math.sqrt((x - 400)^2 + (y - 300)^2)
   if distance <= 100 and button == 1 then
     click = click + 1
+    messageY = 250
+    messageAlpha = 1
+    messagetimer = 0
+    showmsg = true
   end
 end
 
@@ -83,6 +89,15 @@ function love.update(dt) -----------------------------------------
   if autoclickertimer >= 1 then
     click = click + autoclicker
     autoclickertimer = 0
+  end
+  -- Auto Clicker Msg
+  if showmsg then
+    messageY = messageY - 50 * dt
+    messagetimer = messagetimer + dt
+    messageAlpha = 1 - messagetimer
+    if messagetimer >= 1 then
+      showmsg = false
+    end
   end
 end
 
