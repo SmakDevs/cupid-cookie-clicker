@@ -1,4 +1,3 @@
-
 -- Helper Upgrade
 local helperX = 397
 local helperY = 300
@@ -28,45 +27,50 @@ local powertimer = 0
 local poweractive = false
 
 function love.load() --------------------------------------------------
+  -- Art
+  cookiemain = love.graphics.newImage("sprites/main_cookie_transparent.png")
+  autoclickershop = love.graphics.newImage("sprites/autoclicker_shop.png")
+  boostershop = love.graphics.newImage("sprites/booster_shop.png")
+  helpershop = love.graphics.newImage("sprites/helper_shop.png")
+  helpermain = love.graphics.newImage("sprites/helper_character.png")
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
-  smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 12)
+  smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
 
 end
 
 function love.draw() -------------------------------------------------
   -- PowerClicker
-  love.graphics.setColor(0, 0.5, 1)
-  love.graphics.rectangle("fill", 600, 350, 150, 70)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(boostershop, 560, 135, 0, 0.28, 0.28)
   love.graphics.setFont(smallfont1)
   love.graphics.setColor(0, 0, 0)
-  love.graphics.print("Booster", 605, 355)
+  love.graphics.print("Booster", 655, 157)
   if power == 1 then
-    love.graphics.print("Equipped", 605, 385)
+    love.graphics.print("Equipped", 655, 185)
   else
-    love.graphics.print("Cost: " .. powercost, 605, 385)
+    love.graphics.print("Cost: " .. powercost, 655, 185)
   end
   -- PowerClicker Cooldown effect
   if power == 1 and powertimer > 0 then
-    love.graphics.setColor(0, 0, 0, 0.65)
-    love.graphics.rectangle("fill", 600, 350, 150, 70)
+    love.graphics.setColor(0, 0, 0, 0.45)
+    love.graphics.rectangle("fill", 560, 135, 187, 102)
     love.graphics.setColor(1, 1, 1)
-    love.graphics.printf(math.ceil(powertimer), 600, 375, 150, "center")
+    love.graphics.printf(math.ceil(powertimer), 560, 177, 187, "center")
   end
   -- AutoClicker
-  love.graphics.setFont(smallfont1)
-  love.graphics.setColor(0, 1, 0)
-  love.graphics.rectangle("fill", 600, 250, 150, 70)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(autoclickershop, 560, 250, 0, 0.28, 0.28)
   love.graphics.setColor(0, 0, 0)
-  love.graphics.print("AutoClicker", 605, 255)
-  love.graphics.print("Cost: " .. autoclickercost, 605, 285)
+  love.graphics.print("AutoClicker", 655, 272)
+  love.graphics.print("Cost: " .. autoclickercost, 655, 300)
   -- Clicks Score
   love.graphics.setColor(1, 1, 1)
   love.graphics.setFont(smallfont)
   love.graphics.print("Clicks:" .. click, 300, 100)
   -- Cookie
-  love.graphics.setColor(1, 0, 0)
-  love.graphics.circle("fill", 400, 300, 100)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(cookiemain, 300, 200, 0, 1/6, 1/6)
  -- Click Msg
   if showmsg then
     love.graphics.setColor(1, 1, 1, messageAlpha)
@@ -76,30 +80,30 @@ function love.draw() -------------------------------------------------
   -- Helper
   if helper == 1 then
     love.graphics.setColor(1, 1, 1)
-    love.graphics.rectangle("fill", helperX, helperY, 25, 25)
+    love.graphics.draw(helpermain, helperX - 20, helperY - 20, 0, 0.12, 0.12)
   end
-  love.graphics.setColor(1, 0.7, 0)
-  love.graphics.setFont(smallfont1)
-  love.graphics.rectangle("fill", 600, 150, 150, 70)
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(helpershop, 560, 365, 0, 0.28, 0.28)
   love.graphics.setColor(0, 0, 0)
-  love.graphics.print("Helper", 605, 155)
+  love.graphics.setFont(smallfont1)
+  love.graphics.print("Helper", 655, 387)
   if helper == 1 then
-    love.graphics.print("Equipped", 605, 185)
+    love.graphics.print("Equipped", 655, 415)
   else
-    love.graphics.print("Cost: " .. helpercost, 605, 185)
+    love.graphics.print("Cost: " .. helpercost, 655, 415)
   end
 end
 
 function love.mousepressed(x, y, button) --------------------------
   -- Helper
-    if x >= 600 and x <= 750 and y >= 150 and y <= 220 and button == 1 then
+    if x >= 560 and x <= 747 and y >= 365 and y <= 467 and button == 1 then
       if click >= helpercost and helper == 0 then
         click = click - helpercost
         helper = 1
       end
     end
   -- Power Clicker
-  if x >= 600 and x <= 750 and y >= 350 and y <= 420 and button == 1 then
+  if x >= 560 and x <= 747 and y >= 135 and y <= 237 and button == 1 then
     if click >= powercost and power == 0 then
       click = click - powercost
       power = 1
@@ -109,7 +113,7 @@ function love.mousepressed(x, y, button) --------------------------
     end
   end
   -- Autoclicker
-  if x >= 600 and x <= 750 and y >= 250 and y <= 320 and button == 1 then
+  if x >= 560 and x <= 747 and y >= 250 and y <= 352 and button == 1 then
     if click >= autoclickercost then
       click = click - autoclickercost
       autoclicker = autoclicker + 1
