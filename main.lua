@@ -1,10 +1,14 @@
+-- Factory
+local factory = 0
+local factorycost = 10
+local factorytimer = 0
 -- Helper Upgrade
-local helperX = 397
+local helperX = 250
 local helperY = 300
 local helperspeed = 150
-local helperdirection = -1
-local helperstartX = 400
-local helperdistance = 30
+local helperdirection = 1
+local helperstartX = 250
+local helperdistance = 50
 local helpercost = 10
 local helper = 0
 -- Message Effects
@@ -16,6 +20,7 @@ local showmsg = false
 local click = 0
 local cookierotation = 0
 local cookiescale = 1
+local cookiepop = 0
 -- Autoclicker
 local autoclicker = 0
 local autoclickercost = 10
@@ -35,7 +40,8 @@ function love.load() --------------------------------------------------
   boostershop = love.graphics.newImage("sprites/booster_shop.png")
   helpershop = love.graphics.newImage("sprites/helper_shop.png")
   helpermain = love.graphics.newImage("sprites/helper_character.png")
-  background = love.graphics.newImage("sprites/Gemini_Generated_Image_67dfd74ab6eba759.jpeg")
+  background = love.graphics.newImage("sprites/background.jpeg")
+  factorymain = love.graphics.newImage("sprites/factory.png")
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
@@ -70,12 +76,12 @@ function love.draw() -------------------------------------------------
   love.graphics.print("AutoClicker", 647, 272)
   love.graphics.print("Cost: " .. autoclickercost, 655, 300)
   -- Clicks Score
-  love.graphics.setColor(1, 1, 1)
+  love.graphics.setColor(0, 0, 0)
   love.graphics.setFont(smallfont)
-  love.graphics.print("Clicks:" .. click, 300, 100)
+  love.graphics.print("Clicks:" .. click, 280, 100)
   -- Cookie
   love.graphics.setColor(1, 1, 1)
-  love.graphics.draw(cookiemain, 400, 300, cookierotation, 1/5, 1/5, cookiemain:getWidth()/2, cookiemain:getHeight()/2)
+  love.graphics.draw(cookiemain, 400, 300, cookierotation, (1/5) * cookiescale, (1/5) * cookiescale, cookiemain:getWidth()/2, cookiemain:getHeight()/2)
  -- Click Msg
   if showmsg then
     love.graphics.setColor(1, 1, 1, messageAlpha)
@@ -129,6 +135,7 @@ function love.mousepressed(x, y, button) --------------------------
   local distance = math.sqrt((x - 400)^2 + (y - 300)^2)
   if distance <= 100 and button == 1 then
     click = click + 1
+    cookiepop = 0.15
     messageY = 250
     messageAlpha = 1
     messagetimer = 0
@@ -137,14 +144,21 @@ function love.mousepressed(x, y, button) --------------------------
 end
 
 function love.update(dt) -----------------------------------------
+  -- Cookie Click Effect
+  if cookiepop > 0 then
+    cookiepop = math.max(0, cookiepop - dt)
+    cookiescale = 1 + cookiepop * 2
+  else
+    cookiescale = 1
+  end
   -- Helper Move
   if helper == 1 then
     helperX = helperX + helperspeed * helperdirection * dt
-    if helperX <= helperstartX - helperdistance then
-      helperdirection = 1
-      click = click + 10
-    elseif helperX >= helperstartX then
+    if helperX >= helperstartX + helperdistance then
       helperdirection = -1
+      click = click + 10
+    elseif helperX <= helperstartX then
+      helperdirection = 1
     end
   end
   -- Powr Clicker
