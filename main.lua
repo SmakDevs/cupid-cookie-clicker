@@ -2,6 +2,9 @@
 local factory = 0
 local factorycost = 10
 local factorytimer = 0
+local factorymsg = ""
+local factorymsgAlpha = 0
+local factorymsgTimer = 0
 -- Helper Upgrade
 local helperX = 250
 local helperY = 300
@@ -42,6 +45,8 @@ function love.load() --------------------------------------------------
   helpermain = love.graphics.newImage("sprites/helper_character.png")
   background = love.graphics.newImage("sprites/background.jpeg")
   factorymain = love.graphics.newImage("sprites/factory.png")
+  factoryshop = love.graphics.newImage("sprites/factory_ui.png")
+  holdclicker = love.graphics.newImage("sprites/hold_clicker_ui.png")
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
@@ -51,10 +56,19 @@ function love.draw() -------------------------------------------------
   -- Background
   love.graphics.setColor(1, 1, 1)
   love.graphics.draw(background, 0, 0, 0, 800/background:getWidth(), 600/background:getHeight())
+  -- Factory
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(factoryshop, 20, 135, 0, 0.28, 0.28)
+  love.graphics.setFont(smallfont1)
+  love.graphics.setColor(0, 0, 0)
+  if factory < 3 then
+    love.graphics.print("Cost: " .. factorycost, 20, 115)
+  else
+    love.graphics.print("MAX", 20, 115)
+  end
   -- PowerClicker
   love.graphics.setColor(1, 1, 1)
   love.graphics.draw(boostershop, 560, 135, 0, 0.28, 0.28)
-  love.graphics.setFont(smallfont1)
   love.graphics.setColor(0, 0, 0)
   love.graphics.print("Booster", 655, 157)
   if power == 1 then
@@ -79,6 +93,13 @@ function love.draw() -------------------------------------------------
   love.graphics.setColor(0, 0, 0)
   love.graphics.setFont(smallfont)
   love.graphics.print("Clicks:" .. click, 280, 100)
+  -- Spawned Factory
+  love.graphics.setColor(1, 1, 1)
+  for i = 1, factory do
+    local factoryX = 0 + ((i - 1) % 3) * 80
+    local factoryY = 300 + math.floor((i - 1) / 3) * 80
+    love.graphics.draw(factorymain, factoryX, factoryY, 0, 0.12, 0.12)
+  end
   -- Cookie
   love.graphics.setColor(1, 1, 1)
   love.graphics.draw(cookiemain, 400, 300, cookierotation, (1/5) * cookiescale, (1/5) * cookiescale, cookiemain:getWidth()/2, cookiemain:getHeight()/2)
@@ -87,6 +108,12 @@ function love.draw() -------------------------------------------------
     love.graphics.setColor(1, 1, 1, messageAlpha)
     love.graphics.setFont(smallfont)
     love.graphics.print("+1", 390, messageY)
+  end
+  -- Factory Message
+  if factorymsgTimer > 0 then
+    love.graphics.setColor(1, 1, 1, factorymsgAlpha)
+    love.graphics.setFont(smallfont)
+    love.graphics.printf(factorymsg, 200, 530, 400, "center")
   end
   -- Helper
   if helper == 1 then
@@ -106,6 +133,20 @@ function love.draw() -------------------------------------------------
 end
 
 function love.mousepressed(x, y, button) --------------------------
+  -- Factory
+  if x >= 20 and x <= 207 and y >= 135 and y <= 237 and button == 1 then
+    if factory < 3 then
+      if click >= factorycost then
+        click = click - factorycost
+        factory = factory + 1
+        factorycost = factorycost * 3
+      else
+        factorymsg = "Need " .. factorycost .. " clicks to purchase!"
+        factorymsgAlpha = 1
+        factorymsgTimer = 2
+      end
+    end
+  end
   -- Helper
     if x >= 560 and x <= 747 and y >= 365 and y <= 467 and button == 1 then
       if click >= helpercost and helper == 0 then
@@ -144,6 +185,17 @@ function love.mousepressed(x, y, button) --------------------------
 end
 
 function love.update(dt) -----------------------------------------
+  -- Factory
+  factorytimer = factorytimer + dt
+  while factorytimer >= 1 do
+    click = click + factory * 100
+    factorytimer = factorytimer - 1
+  end
+  -- Factory Message
+  if factorymsgTimer > 0 then
+    factorymsgTimer = factorymsgTimer - dt
+    factorymsgAlpha = math.max(0, factorymsgTimer / 2)
+  end
   -- Cookie Click Effect
   if cookiepop > 0 then
     cookiepop = math.max(0, cookiepop - dt)
