@@ -43,10 +43,9 @@ function love.load() --------------------------------------------------
   boostershop = love.graphics.newImage("sprites/booster_shop.png")
   helpershop = love.graphics.newImage("sprites/helper_shop.png")
   helpermain = love.graphics.newImage("sprites/helper_character.png")
-  background = love.graphics.newImage("sprites/background.jpeg")
+  background = love.graphics.newImage("sprites/background.png")
   factorymain = love.graphics.newImage("sprites/factory.png")
   factoryshop = love.graphics.newImage("sprites/factory_ui.png")
-  holdclicker = love.graphics.newImage("sprites/hold_clicker_ui.png")
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
@@ -99,7 +98,7 @@ function love.draw() -------------------------------------------------
   -- Clicks Score
   love.graphics.setColor(0, 0, 0)
   love.graphics.setFont(smallfont)
-  love.graphics.print("Clicks:" .. click, 280, 100)
+  love.graphics.print("Clicks:" .. click, 290, 100)
   -- Spawned Factory
   love.graphics.setColor(1, 1, 1)
   for i = 1, factory do
@@ -131,11 +130,11 @@ function love.draw() -------------------------------------------------
   love.graphics.draw(helpershop, 560, 365, 0, 0.28, 0.28)
   love.graphics.setColor(0, 0, 0)
   love.graphics.setFont(smallfont1)
-  love.graphics.print("Helper", 655, 387)
+  love.graphics.print("Helper", 665, 387)
   if helper == 1 then
-    love.graphics.print("Equipped", 655, 415)
+    love.graphics.print("Equipped", 665, 415)
   else
-    love.graphics.print("Cost:" .. helpercost, 655, 415)
+    love.graphics.print("Cost:" .. helpercost, 665, 415)
   end
 end
 
