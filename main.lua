@@ -24,7 +24,7 @@ local click = 0
 local cookierotation = 0
 local cookiescale = 1
 local cookiepop = 0
--- Autoclicker
+-- Autoclick
 local autoclicker = 0
 local autoclickercost = 50
 local autoclickerpower = 1
@@ -50,6 +50,13 @@ function love.load() --------------------------------------------------
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
+  -- Sounds
+  clicksound = love.audio.newSource("sfx/click.wav", "static")
+  purchased = love.audio.newSource("sfx/purchased.wav", "static")
+  backmusic = love.audio.newSource("sfx/backgroundmusic.mp3", "stream")
+  backmusic:setLooping(true)
+  backmusic:setVolume(0.3)
+  backmusic:play()
 end
 
 function love.draw() -------------------------------------------------
@@ -128,7 +135,7 @@ function love.draw() -------------------------------------------------
   if helper == 1 then
     love.graphics.print("Equipped", 655, 415)
   else
-    love.graphics.print("Cost: " .. helpercost, 655, 415)
+    love.graphics.print("Cost:" .. helpercost, 655, 415)
   end
 end
 
@@ -140,6 +147,8 @@ function love.mousepressed(x, y, button) --------------------------
         click = click - factorycost
         factory = factory + 1
         factorycost = factorycost * 3
+        purchased:stop()
+        purchased:play()
       else
         factorymsg = "Need " .. factorycost .. " clicks to purchase!"
         factorymsgAlpha = 1
@@ -148,17 +157,33 @@ function love.mousepressed(x, y, button) --------------------------
     end
   end
   -- Helper
-    if x >= 560 and x <= 747 and y >= 365 and y <= 467 and button == 1 then
-      if click >= helpercost and helper == 0 then
+  if x >= 560 and x <= 747 and y >= 365 and y <= 467 and button == 1 then
+    if helper == 0 then
+      if click >= helpercost then
         click = click - helpercost
         helper = 1
+        purchased:stop()
+        purchased:play()
+      else
+        factorymsg = "Need " .. helpercost .. " clicks to purchase!"
+        factorymsgAlpha = 1
+        factorymsgTimer = 2
       end
     end
+  end
   -- Power Clicker
   if x >= 560 and x <= 747 and y >= 135 and y <= 237 and button == 1 then
-    if click >= powercost and power == 0 then
-      click = click - powercost
-      power = 1
+    if power == 0 then
+      if click >= powercost then
+        click = click - powercost
+        power = 1
+        purchased:stop()
+        purchased:play()
+      else
+        factorymsg = "Need " .. powercost .. " clicks to purchase!"
+        factorymsgAlpha = 1
+        factorymsgTimer = 2
+      end
     elseif power == 1 and powertimer <= 0 then
       click = click + 30
       powertimer = 10
@@ -170,12 +195,20 @@ function love.mousepressed(x, y, button) --------------------------
       click = click - autoclickercost
       autoclicker = autoclicker + 1
       autoclickercost = math.floor(autoclickercost * 2)
+      purchased:stop()
+      purchased:play()
+    else
+      factorymsg = "Need " .. autoclickercost .. " clicks to purchase!"
+      factorymsgAlpha = 1
+      factorymsgTimer = 2
     end
   end
   -- Clicking System
   local distance = math.sqrt((x - 400)^2 + (y - 300)^2)
   if distance <= 100 and button == 1 then
     click = click + 1
+    clicksound:stop()
+    clicksound:play()
     cookiepop = 0.15
     messageY = 250
     messageAlpha = 1
