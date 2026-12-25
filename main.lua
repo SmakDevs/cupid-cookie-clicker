@@ -54,7 +54,7 @@ function love.load() --------------------------------------------------
   purchased = love.audio.newSource("sfx/purchased.wav", "static")
   backmusic = love.audio.newSource("sfx/backgroundmusic.mp3", "stream")
   backmusic:setLooping(true)
-  backmusic:setVolume(0.3)
+  backmusic:setVolume(0.8)
   backmusic:play()
 end
 
