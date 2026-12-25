@@ -104,7 +104,7 @@ function love.draw() -------------------------------------------------
   for i = 1, factory do
     local factoryX = 0 + ((i - 1) % 3) * 80
     local factoryY = 300 + math.floor((i - 1) / 3) * 80
-    love.graphics.draw(factorymain, factoryX, factoryY, 0, 0.12, 0.12)
+    love.graphics.draw(factorymain, factoryX, factoryY, 0, 0.18, 0.18)
   end
   -- Cookie
   love.graphics.setColor(1, 1, 1)

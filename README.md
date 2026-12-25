@@ -1,6 +1,6 @@
 # Cookie Clicker
 
-[![Cookie Clicker](https://cupid.hackclub.com/api/games/hewkxwnfsc/thumbnail.png?v=6d4816709592)](https://cupid.hackclub.com/play/hewkxwnfsc)
+[![Cookie Clicker](https://cupid.hackclub.com/api/games/hewkxwnfsc/thumbnail.png?v=f5a54cba5819)](https://cupid.hackclub.com/play/hewkxwnfsc)
 
 Click to buy upgrades to click more
 
