@@ -1,6 +1,6 @@
 -- Factory
 local factory = 0
-local factorycost = 10
+local factorycost = 3000
 local factorytimer = 0
 local factorymsg = ""
 local factorymsgAlpha = 0
@@ -12,7 +12,7 @@ local helperspeed = 150
 local helperdirection = 1
 local helperstartX = 250
 local helperdistance = 50
-local helpercost = 10
+local helpercost = 1000
 local helper = 0
 -- Message Effects
 local messageY = 250
@@ -26,12 +26,12 @@ local cookiescale = 1
 local cookiepop = 0
 -- Autoclicker
 local autoclicker = 0
-local autoclickercost = 10
+local autoclickercost = 50
 local autoclickerpower = 1
 local autoclickertimer = 0
 -- Powerclicker
 local power = 0
-local powercost = 10
+local powercost = 300
 local powercooldown = 0
 local powertimer = 0
 local poweractive = false
