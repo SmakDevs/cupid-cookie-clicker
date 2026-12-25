@@ -1,3 +1,4 @@
+
 -- Helper Upgrade
 local helperX = 397
 local helperY = 300
@@ -5,6 +6,8 @@ local helperspeed = 150
 local helperdirection = -1
 local helperstartX = 400
 local helperdistance = 30
+local helpercost = 10
+local helper = 0
 -- Message Effects
 local messageY = 250
 local messageAlpha = 0
@@ -71,11 +74,30 @@ function love.draw() -------------------------------------------------
     love.graphics.print("+1", 390, messageY)
   end
   -- Helper
-  love.graphics.setColor(1, 1, 1)
-  love.graphics.rectangle("fill", helperX, helperY, 25, 25)
+  if helper == 1 then
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("fill", helperX, helperY, 25, 25)
+  end
+  love.graphics.setColor(1, 0.7, 0)
+  love.graphics.setFont(smallfont1)
+  love.graphics.rectangle("fill", 600, 150, 150, 70)
+  love.graphics.setColor(0, 0, 0)
+  love.graphics.print("Helper", 605, 155)
+  if helper == 1 then
+    love.graphics.print("Equipped", 605, 185)
+  else
+    love.graphics.print("Cost: " .. helpercost, 605, 185)
+  end
 end
 
 function love.mousepressed(x, y, button) --------------------------
+  -- Helper
+    if x >= 600 and x <= 750 and y >= 150 and y <= 220 and button == 1 then
+      if click >= helpercost and helper == 0 then
+        click = click - helpercost
+        helper = 1
+      end
+    end
   -- Power Clicker
   if x >= 600 and x <= 750 and y >= 350 and y <= 420 and button == 1 then
     if click >= powercost and power == 0 then
@@ -107,11 +129,14 @@ end
 
 function love.update(dt) -----------------------------------------
   -- Helper Move
-  helperX = helperY + helperspeed * helperdirection * dt
-  if helperX <= helperstartX - helperdistance then
-    helperdirection = 1
-  elseif helperX >= helperstartX then
-    helperdirection = -1
+  if helper == 1 then
+    helperX = helperX + helperspeed * helperdirection * dt
+    if helperX <= helperstartX - helperdistance then
+      helperdirection = 1
+      click = click + 10
+    elseif helperX >= helperstartX then
+      helperdirection = -1
+    end
   end
   -- Powr Clicker
   if powertimer > 0 then
