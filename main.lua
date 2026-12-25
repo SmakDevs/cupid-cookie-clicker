@@ -12,8 +12,10 @@ local messageY = 250
 local messageAlpha = 0
 local messagetimer = 0
 local showmsg = false
--- Click and Upgrades
+-- Click and Cookie
 local click = 0
+local cookierotation = 0
+local cookiescale = 1
 -- Autoclicker
 local autoclicker = 0
 local autoclickercost = 10
@@ -73,7 +75,7 @@ function love.draw() -------------------------------------------------
   love.graphics.print("Clicks:" .. click, 300, 100)
   -- Cookie
   love.graphics.setColor(1, 1, 1)
-  love.graphics.draw(cookiemain, 280, 180, 0, 1/5, 1/5)
+  love.graphics.draw(cookiemain, 400, 300, cookierotation, 1/5, 1/5, cookiemain:getWidth()/2, cookiemain:getHeight()/2)
  -- Click Msg
   if showmsg then
     love.graphics.setColor(1, 1, 1, messageAlpha)
@@ -164,4 +166,6 @@ function love.update(dt) -----------------------------------------
       showmsg = false
     end
   end
+  -- Cookie
+  cookierotation = cookierotation + 0.08 * dt
 end
