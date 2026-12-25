@@ -33,13 +33,16 @@ function love.load() --------------------------------------------------
   boostershop = love.graphics.newImage("sprites/booster_shop.png")
   helpershop = love.graphics.newImage("sprites/helper_shop.png")
   helpermain = love.graphics.newImage("sprites/helper_character.png")
+  background = love.graphics.newImage("sprites/Gemini_Generated_Image_67dfd74ab6eba759.jpeg")
   love.window.setMode(800, 600)
   smallfont = love.graphics.newFont("PressStart2P-Regular.ttf", 24)
   smallfont1 = love.graphics.newFont("PressStart2P-Regular.ttf", 8)
-
 end
 
 function love.draw() -------------------------------------------------
+  -- Background
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.draw(background, 0, 0, 0, 800/background:getWidth(), 600/background:getHeight())
   -- PowerClicker
   love.graphics.setColor(1, 1, 1)
   love.graphics.draw(boostershop, 560, 135, 0, 0.28, 0.28)
@@ -62,7 +65,7 @@ function love.draw() -------------------------------------------------
   love.graphics.setColor(1, 1, 1)
   love.graphics.draw(autoclickershop, 560, 250, 0, 0.28, 0.28)
   love.graphics.setColor(0, 0, 0)
-  love.graphics.print("AutoClicker", 655, 272)
+  love.graphics.print("AutoClicker", 647, 272)
   love.graphics.print("Cost: " .. autoclickercost, 655, 300)
   -- Clicks Score
   love.graphics.setColor(1, 1, 1)
@@ -70,7 +73,7 @@ function love.draw() -------------------------------------------------
   love.graphics.print("Clicks:" .. click, 300, 100)
   -- Cookie
   love.graphics.setColor(1, 1, 1)
-  love.graphics.draw(cookiemain, 300, 200, 0, 1/6, 1/6)
+  love.graphics.draw(cookiemain, 280, 180, 0, 1/5, 1/5)
  -- Click Msg
   if showmsg then
     love.graphics.setColor(1, 1, 1, messageAlpha)
